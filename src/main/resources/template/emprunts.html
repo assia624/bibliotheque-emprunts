@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:object="${emprunts}">
+
+<body>
+<h2>Liste des emprunts</h2>
+<table border="1">
+    <tr><th>Livre</th><th>Date</th><th>Retour</th><th>Statut</th></tr>
+    <tr th:each="e:${emprunts}">
+        <td th:text="${e.livre.titre}"></td>
+        <td th:text="${e.dateEmprunt}"></td>
+        <td th:text="${e.dateRetourPrevue}"></td>
+        <td th:text="${e.livre.statut}"></td>
+    </tr>
+</table>
+</body>
+</html>
